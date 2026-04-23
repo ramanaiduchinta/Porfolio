@@ -1,0 +1,51 @@
+.intro {
+  position: fixed; inset: 0; z-index: 10000;
+  background: #050510; display: flex; align-items: center; justify-content: center;
+  transition: opacity 1s var(--ease), transform 1s var(--ease), filter 1s var(--ease);
+}
+.intro--out { opacity: 0; transform: scale(1.15); filter: blur(16px); pointer-events: none; }
+
+.intro__center { text-align: center; z-index: 2; animation: introFade 0.5s var(--ease) forwards; }
+@keyframes introFade { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+.intro__logo {
+  font-family: var(--font-mono); font-size: 64px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center; gap: 2px; margin-bottom: 28px;
+}
+.intro__lt { color: var(--gray-500); animation: ltPulse 1.8s ease infinite; }
+.intro__letter {
+  background: var(--g-brand); background-size: 200% 200%;
+  animation: gradientShift 4s ease infinite;
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+@keyframes ltPulse { 0%,100% { opacity: 0.35; } 50% { opacity: 1; } }
+
+.intro__bar {
+  width: 180px; height: 2px; background: var(--gray-600);
+  border-radius: 4px; margin: 0 auto 16px; overflow: hidden;
+}
+.intro__bar-fill {
+  width: 0%; height: 100%;
+  background: var(--g-brand); background-size: 200% 200%;
+  animation: gradientShift 4s ease infinite, barGo 1s 0.2s var(--ease) forwards;
+  border-radius: 4px;
+}
+@keyframes barGo { to { width: 100%; } }
+
+.intro__text {
+  font-family: var(--font-mono); font-size: 11px;
+  color: var(--gray-500); letter-spacing: 3px; text-transform: uppercase;
+  animation: textIn 0.6s 0.4s ease forwards; opacity: 0;
+}
+@keyframes textIn { to { opacity: 1; } }
+
+/* Orbiting rings */
+.intro__ring {
+  position: absolute; border-radius: 50%;
+  border: 1px solid rgba(108, 76, 255, 0.06);
+  animation: spin 20s linear infinite;
+}
+.intro__ring--1 { width: 350px; height: 350px; border-color: rgba(108,76,255,0.1); animation-duration: 16s; }
+.intro__ring--2 { width: 500px; height: 500px; border-color: rgba(0,212,255,0.06); animation-duration: 24s; animation-direction: reverse; }
+.intro__ring--3 { width: 650px; height: 650px; border-color: rgba(255,78,205,0.05); animation-duration: 30s; }
+@keyframes spin { to { transform: rotate(360deg); } }

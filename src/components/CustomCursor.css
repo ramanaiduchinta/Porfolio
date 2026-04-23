@@ -1,0 +1,58 @@
+/* Hide default cursor on desktop */
+@media (pointer: fine) {
+  * { cursor: none !important; }
+}
+
+/* Main cursor dot */
+.custom-cursor {
+  position: fixed;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: #fff;
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%, -50%);
+  transition: width 0.3s var(--ease), height 0.3s var(--ease), background 0.3s var(--ease), opacity 0.3s;
+  mix-blend-mode: difference;
+}
+
+.custom-cursor.cursor--hover {
+  width: 0; height: 0;
+  opacity: 0;
+}
+
+.custom-cursor.cursor--click {
+  transform: translate(-50%, -50%) scale(0.6);
+}
+
+/* Follower glow circle */
+.cursor-follower {
+  position: fixed;
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(124, 58, 237, 0.4);
+  background: rgba(124, 58, 237, 0.05);
+  pointer-events: none;
+  z-index: 99998;
+  transform: translate(-50%, -50%);
+  transition: width 0.4s var(--ease-spring), height 0.4s var(--ease-spring),
+              border-color 0.3s, background 0.3s, opacity 0.3s;
+}
+
+.cursor-follower.follower--hover {
+  width: 64px; height: 64px;
+  border-color: rgba(34, 211, 238, 0.6);
+  background: rgba(34, 211, 238, 0.08);
+  box-shadow: 0 0 30px rgba(34, 211, 238, 0.15);
+}
+
+.cursor-follower.follower--click {
+  transform: translate(-50%, -50%) scale(0.8);
+  border-color: rgba(99, 102, 241, 0.6);
+  background: rgba(99, 102, 241, 0.1);
+}
+
+/* Hide on mobile / touch */
+@media (pointer: coarse) {
+  .custom-cursor, .cursor-follower { display: none !important; }
+}

@@ -1,0 +1,32 @@
+.ach__list { max-width: 680px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+
+.ach__item {
+  padding: 22px 28px; display: flex; align-items: center; gap: 18px;
+  background: rgba(10, 10, 14, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: var(--r-md);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transition: all 0.5s var(--ease);
+}
+
+.ach__item:hover {
+  background: rgba(15, 15, 20, 0.6);
+  border-color: rgba(255,255,255,0.15);
+  box-shadow: 0 15px 40px -10px rgba(0,0,0,0.6), 0 0 25px color-mix(in srgb, var(--cc) 10%, transparent);
+  transform: translateY(-4px);
+}
+
+.ach__icon {
+  width: 44px; height: 44px; border-radius: var(--r-md);
+  background: color-mix(in srgb, var(--cc) 10%, transparent);
+  color: var(--cc); display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; font-size: 18px; transition: transform 0.5s var(--ease);
+}
+.ach__item:hover .ach__icon {
+  transform: scale(1.15) rotate(-5deg);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--cc) 20%, transparent);
+}
+
+.ach__item h4 { font-family: var(--font-display); font-size: 16px; font-weight: 600; margin-bottom: 2px; }
+.ach__item p { font-size: 13px; color: var(--gray-400); }

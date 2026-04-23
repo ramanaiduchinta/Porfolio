@@ -1,0 +1,55 @@
+.certs__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+
+.cert {
+  padding: 32px; text-align: center; overflow: hidden;
+  background: rgba(10, 10, 14, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: var(--r-md);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transition: all 0.5s var(--ease);
+  display: flex; flex-direction: column; align-items: center;
+  text-decoration: none; color: inherit;
+  cursor: pointer;
+}
+
+.cert__glow {
+  position: absolute; top: -40px; left: 50%; transform: translateX(-50%);
+  width: 120px; height: 120px; border-radius: 50%;
+  background: var(--cc); filter: blur(60px);
+  opacity: 0; transition: opacity 0.6s var(--ease); pointer-events: none;
+}
+.cert:hover .cert__glow { opacity: 0.15; }
+
+.cert:hover {
+  background: rgba(15, 15, 20, 0.6);
+  border-color: rgba(255,255,255,0.15);
+  box-shadow: 0 20px 50px -10px rgba(0,0,0,0.6), 0 0 30px color-mix(in srgb, var(--cc) 10%, transparent);
+  transform: translateY(-6px);
+}
+
+.cert__icon {
+  width: 48px; height: 48px; border-radius: var(--r-md);
+  background: color-mix(in srgb, var(--cc) 10%, transparent);
+  color: var(--cc); display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 16px; font-size: 18px; transition: all 0.5s var(--ease);
+}
+.cert:hover .cert__icon {
+  transform: scale(1.15) rotate(5deg);
+  box-shadow: 0 0 20px color-mix(in srgb, var(--cc) 20%, transparent);
+}
+
+.cert h4 { font-family: var(--font-display); font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+.cert p { font-size: 13px; color: var(--gray-400); margin-bottom: 8px; }
+.cert__date { font-family: var(--font-mono); font-size: 11px; color: var(--gray-500); }
+
+.cert__view {
+  display: flex; align-items: center; gap: 6px;
+  margin-top: 12px; font-size: 12px; font-weight: 600;
+  color: var(--cc); opacity: 0;
+  transform: translateY(8px);
+  transition: all 0.4s var(--ease);
+}
+.cert:hover .cert__view { opacity: 1; transform: none; }
+
+@media (max-width: 480px) { .certs__grid { grid-template-columns: 1fr; } }

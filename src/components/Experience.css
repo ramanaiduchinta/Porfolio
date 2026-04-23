@@ -1,0 +1,66 @@
+.exp { position: relative; overflow: hidden; }
+.exp__glow { width: 450px; height: 450px; background: rgba(124, 58, 237, 0.08); top: 50%; left: -150px; transform: translateY(-50%); }
+
+.exp__center { max-width: 760px; margin: 0 auto; }
+
+.exp__card {
+  padding: 0; overflow: hidden;
+  background: rgba(10, 10, 14, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: var(--r-lg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+.exp__stripe {
+  height: 3px;
+  background: var(--g-brand); background-size: 200% 200%;
+  animation: gradientShift 4s ease infinite;
+}
+
+.exp__top { display: flex; justify-content: space-between; align-items: center; padding: 28px 32px 0; flex-wrap: wrap; gap: 12px; }
+
+.exp__badge-live {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 5px 14px; border-radius: var(--r-full);
+  background: rgba(52,211,153,0.06); border: 1px solid rgba(52,211,153,0.15);
+  font-size: 12px; font-weight: 600; color: var(--emerald);
+  text-transform: uppercase; letter-spacing: 1px;
+}
+.exp__live-dot {
+  width: 6px; height: 6px; border-radius: 50%; background: var(--emerald);
+  animation: pulse 2s infinite; box-shadow: 0 0 8px var(--emerald);
+}
+
+.exp__date { font-family: var(--font-mono); font-size: 12px; color: var(--gray-500); }
+.exp__date i { margin-right: 6px; color: var(--sky); }
+
+.exp__role { font-family: var(--font-display); font-size: 24px; font-weight: 700; padding: 20px 32px 0; }
+.exp__company { font-size: 15px; color: var(--violet); padding: 6px 32px 0; }
+.exp__company i { margin-right: 8px; }
+
+.exp__ul { padding: 24px 32px; display: flex; flex-direction: column; gap: 10px; }
+.exp__ul li { font-size: 14px; color: var(--gray-300); padding-left: 18px; position: relative; line-height: 1.6; }
+.exp__ul li::before {
+  content: ''; position: absolute; left: 0; top: 9px;
+  width: 5px; height: 5px; border-radius: 50%;
+  background: var(--sky); opacity: 0.7;
+  box-shadow: 0 0 6px var(--sky);
+}
+
+.exp__tags { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 32px 28px; }
+.exp__tags span {
+  padding: 5px 14px; font-size: 12px; border-radius: var(--r-full);
+  background: rgba(124, 58, 237, 0.08); border: 1px solid rgba(124, 58, 237, 0.15);
+  color: var(--violet); font-weight: 500; letter-spacing: 0.3px;
+  transition: all 0.3s var(--ease);
+}
+.exp__tags span:hover {
+  background: rgba(124, 58, 237, 0.15);
+  border-color: rgba(124, 58, 237, 0.3);
+  box-shadow: 0 0 15px rgba(124, 58, 237, 0.2);
+}
+
+@media (max-width: 600px) {
+  .exp__top, .exp__role, .exp__company, .exp__ul, .exp__tags { padding-left: 20px; padding-right: 20px; }
+  .exp__top { flex-direction: column; align-items: flex-start; }
+}

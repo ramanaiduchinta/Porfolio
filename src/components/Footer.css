@@ -1,0 +1,18 @@
+.footer { position: relative; z-index: 1; }
+.footer__border {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(124, 58, 237, 0.3), rgba(34, 211, 238, 0.2), rgba(99, 102, 241, 0.15), transparent);
+}
+.footer__inner { text-align: center; padding: 36px 28px 44px; }
+.footer__logo {
+  font-family: var(--font-mono); font-size: 15px; font-weight: 600;
+  background: var(--g-brand); background-size: 200% 200%;
+  animation: gradientShift 4s ease infinite;
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+  display: inline-block; margin-bottom: 10px;
+}
+.footer__inner p { font-size: 13px; color: var(--gray-400); }
+.footer__craft { margin-top: 4px; color: var(--gray-500) !important; }
+.footer__craft i { color: var(--rose); animation: heartbeat 1.5s ease infinite; }
+@keyframes heartbeat { 0%,100% { transform: scale(1); } 50% { transform: scale(1.25); } }
